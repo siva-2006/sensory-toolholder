@@ -774,6 +774,35 @@ if (sessionStorage.getItem('sensory_auto_connect') === 'true') {
   }, 600);
 }
 
+// Register PWA Service Worker for 100% Offline Support (Works without internet on ESP32 AP)
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', () => {
+    const base = import.meta.env.BASE_URL || '/';
+    const swPath = `${base.replace(/\/$/, '')}/sw.js`;
+
+    navigator.serviceWorker.register(swPath)
+      .then((registration) => {
+        console.log('[PWA] Service Worker active with scope:', registration.scope);
+
+        registration.onupdatefound = () => {
+          const installingWorker = registration.installing;
+          if (installingWorker) {
+            installingWorker.onstatechange = () => {
+              if (installingWorker.state === 'installed') {
+                if (!navigator.serviceWorker.controller) {
+                  showToast('Offline Mode Ready: Dashboard will work without internet when on ESP32 Wi-Fi.', 'success');
+                }
+              }
+            };
+          }
+        };
+      })
+      .catch((err) => {
+        console.warn('[PWA] Service Worker registration failed:', err);
+      });
+  });
+}
+
 // Speed Logger Event Listeners
 speedLogRecordBtn?.addEventListener('click', () => {
   if (speedLogIsRecording) {
