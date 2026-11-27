@@ -1,10 +1,10 @@
 {
   "id": "/sensory-toolholder/",
-  "name": "Sensory Pro Monitor - 40 kHz Vibration Telemetry",
+  "name": "Sensory Pro Monitor",
   "short_name": "Sensory Monitor",
   "description": "Industrial 40 kHz high-speed vibration telemetry, Nyquist FFT spectrum analyzer, and ISO 10816 diagnostic suite",
-  "start_url": "./index.html",
-  "scope": "./",
+  "start_url": "/sensory-toolholder/",
+  "scope": "/sensory-toolholder/",
   "display": "standalone",
   "orientation": "any",
   "background_color": "#0B0F19",
@@ -12,25 +12,37 @@
   "categories": ["utilities", "productivity"],
   "icons": [
     {
-      "src": "./icon-192.png",
+      "src": "/sensory-toolholder/icon-192.png",
       "sizes": "192x192",
       "type": "image/png",
-      "purpose": "any maskable"
+      "purpose": "any"
     },
     {
-      "src": "./icon-512.png",
+      "src": "/sensory-toolholder/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "maskable"
+    },
+    {
+      "src": "/sensory-toolholder/icon-512.png",
       "sizes": "512x512",
       "type": "image/png",
-      "purpose": "any maskable"
+      "purpose": "any"
     },
     {
-      "src": "./favicon.svg",
+      "src": "/sensory-toolholder/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    },
+    {
+      "src": "/sensory-toolholder/favicon.svg",
       "sizes": "any",
       "type": "image/svg+xml",
       "purpose": "any"
     },
     {
-      "src": "./logo.svg",
+      "src": "/sensory-toolholder/logo.svg",
       "sizes": "any",
       "type": "image/svg+xml",
       "purpose": "any"
