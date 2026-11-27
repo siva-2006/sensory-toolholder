@@ -803,6 +803,34 @@ if ('serviceWorker' in navigator) {
   });
 }
 
+// --- PWA Desktop/Mobile Installation Prompt Handling ---
+let deferredInstallPrompt = null;
+const pwaInstallBtn = document.getElementById('pwaInstallBtn');
+
+window.addEventListener('beforeinstallprompt', (e) => {
+  e.preventDefault();
+  deferredInstallPrompt = e;
+  if (pwaInstallBtn && !window.matchMedia('(display-mode: standalone)').matches) {
+    pwaInstallBtn.style.display = 'inline-flex';
+  }
+});
+
+pwaInstallBtn?.addEventListener('click', async () => {
+  if (deferredInstallPrompt) {
+    deferredInstallPrompt.prompt();
+    const { outcome } = await deferredInstallPrompt.userChoice;
+    console.log('[PWA] User response to installation prompt:', outcome);
+    deferredInstallPrompt = null;
+    pwaInstallBtn.style.display = 'none';
+  }
+});
+
+window.addEventListener('appinstalled', () => {
+  console.log('[PWA] Application successfully installed to home screen / desktop.');
+  if (pwaInstallBtn) pwaInstallBtn.style.display = 'none';
+  showToast('Sensory Monitor installed as desktop app!', 'success');
+});
+
 // Speed Logger Event Listeners
 speedLogRecordBtn?.addEventListener('click', () => {
   if (speedLogIsRecording) {

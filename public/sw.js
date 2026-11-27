@@ -1,9 +1,11 @@
-const CACHE_NAME = 'sensory-toolholder-v2';
+const CACHE_NAME = 'sensory-toolholder-v3';
 
 const PRECACHE_URLS = [
   './',
   './index.html',
   './manifest.json',
+  './icon-192.png',
+  './icon-512.png',
   './favicon.svg',
   './logo.svg',
   './icons.svg'

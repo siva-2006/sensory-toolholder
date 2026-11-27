@@ -1,18 +1,33 @@
 {
-  "name": "Sensory Toolholder Industrial Telemetry",
-  "short_name": "Sensory Holder",
-  "description": "High-frequency 40 kHz industrial vibration telemetry and FFT spectral analysis dashboard",
+  "id": "/sensory-toolholder/",
+  "name": "Sensory Pro Monitor - 40 kHz Vibration Telemetry",
+  "short_name": "Sensory Monitor",
+  "description": "Industrial 40 kHz high-speed vibration telemetry, Nyquist FFT spectrum analyzer, and ISO 10816 diagnostic suite",
   "start_url": "./index.html",
+  "scope": "./",
   "display": "standalone",
   "orientation": "any",
-  "background_color": "#0b0f19",
-  "theme_color": "#0ea5e9",
+  "background_color": "#0B0F19",
+  "theme_color": "#0284C7",
+  "categories": ["utilities", "productivity"],
   "icons": [
+    {
+      "src": "./icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "./icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
     {
       "src": "./favicon.svg",
       "sizes": "any",
       "type": "image/svg+xml",
-      "purpose": "any maskable"
+      "purpose": "any"
     },
     {
       "src": "./logo.svg",

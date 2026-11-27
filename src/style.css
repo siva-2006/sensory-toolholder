@@ -1933,6 +1933,29 @@ button.nav-item {
 /* ============================================================
    HTTPS INSECURE CONTENT (MIXED CONTENT) MODAL & BUTTON
    ============================================================ */
+.btn-pwa-install {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background-color: rgba(56, 189, 248, 0.12);
+  border: 1px solid rgba(56, 189, 248, 0.4);
+  color: #38bdf8;
+  font-weight: 700;
+  font-size: 11.5px;
+  padding: 6px 12px;
+  border-radius: 6px;
+  cursor: pointer;
+  box-shadow: 0 0 10px rgba(56, 189, 248, 0.2);
+  transition: all var(--transition-fast);
+}
+
+.btn-pwa-install:hover {
+  background-color: rgba(56, 189, 248, 0.25);
+  border-color: #38bdf8;
+  box-shadow: 0 0 16px rgba(56, 189, 248, 0.45);
+  transform: translateY(-1px);
+}
+
 .btn-insecure-shield {
   display: inline-flex;
   align-items: center;
