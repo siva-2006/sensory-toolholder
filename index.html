@@ -164,6 +164,11 @@
 
         <!-- Controls (right aligned) -->
         <div class="topbar-controls">
+          <button id="insecureHelpBtn" class="ctrl-btn btn-insecure-shield" title="Running on HTTPS: Click for ESP32 Insecure Content permissions guide" style="display: none;">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#f59e0b" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+            <span>Allow Insecure WS</span>
+          </button>
+
           <input type="text" id="wsUrl" class="ws-input" value="ws://192.168.4.1:81" placeholder="ws://IP:PORT" title="WebSocket URL" />
 
           <button id="connectBtn" class="ctrl-btn btn-connect" title="Connect / Disconnect">
@@ -550,6 +555,106 @@
           <button type="button" id="promptPdfAndCsvBtn" class="btn-primary-action" title="Prepare and download both Engineering PDF Report & Raw CSV">
             <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
             Yes, Prepare PDF & CSV Both
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ===================== INSECURE CONTENT (MIXED CONTENT) PERMISSION MODAL ===================== -->
+    <div id="insecureContentModal" class="modal-backdrop" aria-hidden="true">
+      <div class="modal-dialog insecure-modal-dialog">
+        <div class="modal-header insecure-modal-header">
+          <div class="modal-title-group">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#f59e0b" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+              <line x1="12" y1="8" x2="12" y2="12"/>
+              <line x1="12" y1="16" x2="12.01" y2="16"/>
+            </svg>
+            <h2>BROWSER PERMISSION REQUIRED: ALLOW INSECURE CONTENT</h2>
+          </div>
+          <button id="closeInsecureModalBtn" class="modal-close-btn" aria-label="Close">&times;</button>
+        </div>
+
+        <div class="modal-body">
+          <div class="insecure-alert-banner">
+            <div class="insecure-alert-icon">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#f59e0b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+            </div>
+            <div class="insecure-alert-text">
+              <strong>HTTPS Mixed Content Blocked by Browser</strong>
+              <p>
+                This dashboard is running securely over <strong>HTTPS</strong> (GitHub Pages), but your ESP32 sensor broadcasts over local unencrypted <strong>ws://</strong>. Browsers automatically block local WebSocket streams on HTTPS websites by default until you grant permission.
+              </p>
+            </div>
+          </div>
+
+          <div class="insecure-diagram">
+            <div class="diag-node diag-https">
+              <span class="diag-badge secure">🔒 HTTPS</span>
+              <span class="diag-label">siva-2006.github.io</span>
+            </div>
+            <div class="diag-arrow-blocked">
+              <span class="diag-cross">✕ BLOCKED</span>
+              <span class="diag-line"></span>
+              <span class="diag-sub">Mixed Content Security</span>
+            </div>
+            <div class="diag-node diag-ws">
+              <span class="diag-badge local">📡 ws://</span>
+              <span class="diag-label">192.168.4.1 (ESP32)</span>
+            </div>
+          </div>
+
+          <h3 class="insecure-steps-heading">Follow these 3 quick steps in your browser:</h3>
+          
+          <div class="insecure-steps-list">
+            <div class="insecure-step-card">
+              <div class="step-num">1</div>
+              <div class="step-content">
+                <strong>Click the Site Information icon in the address bar</strong>
+                <p>Look at your browser's address bar (left of <code>siva-2006.github.io</code>) and click the <strong>Tune / Padlock icon</strong> (<span class="kbd-badge">🎛️</span> or <span class="kbd-badge">🔒</span>).</p>
+              </div>
+            </div>
+
+            <div class="insecure-step-card">
+              <div class="step-num">2</div>
+              <div class="step-content">
+                <strong>Click on "Site settings"</strong>
+                <p>In the dropdown popup, click on <strong>"Site settings"</strong> (or <em>"Permissions for this site"</em> in Edge).</p>
+              </div>
+            </div>
+
+            <div class="insecure-step-card">
+              <div class="step-num">3</div>
+              <div class="step-content">
+                <strong>Change "Insecure content" to "Allow"</strong>
+                <p>Scroll down to <strong>Insecure content</strong> in permissions and change it from <em>Block (default)</em> to <strong style="color: #22c55e;">Allow</strong>.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="insecure-tip-box">
+            <div class="insecure-tip-header">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#38bdf8" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
+              <span><strong>Direct Settings Shortcut (Chrome & Edge):</strong></span>
+            </div>
+            <div class="insecure-copy-row">
+              <input type="text" id="chromeSettingsUrlInput" readonly class="insecure-url-input" value="chrome://settings/content/siteDetails?site=https%3A%2F%2Fsiva-2006.github.io" />
+              <button type="button" id="copySettingsUrlBtn" class="btn-subtle btn-copy-settings" title="Copy direct settings link to clipboard">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+                Copy URL
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <div class="modal-footer insecure-modal-footer">
+          <button type="button" id="insecureRetryBtn" class="btn-subtle" title="Retry connection without reloading">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M23 4v6h-6"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/></svg>
+            Retry Now
+          </button>
+          <button type="button" id="insecureReloadBtn" class="btn-primary-action" title="Reload page and automatically connect">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M21.5 2v6h-6M21.34 15.57a10 10 0 1 1-.57-8.38l5.67-5.67"/></svg>
+            Reload Page & Connect
           </button>
         </div>
       </div>

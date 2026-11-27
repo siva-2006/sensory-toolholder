@@ -86,6 +86,15 @@ const promptFreqVal = document.getElementById('promptFreqVal');
 const promptDurationVal = document.getElementById('promptDurationVal');
 const promptSamplesVal = document.getElementById('promptSamplesVal');
 
+// Insecure Content (Mixed Content) Modal Elements
+const insecureContentModal = document.getElementById('insecureContentModal');
+const closeInsecureModalBtn = document.getElementById('closeInsecureModalBtn');
+const insecureReloadBtn = document.getElementById('insecureReloadBtn');
+const insecureRetryBtn = document.getElementById('insecureRetryBtn');
+const copySettingsUrlBtn = document.getElementById('copySettingsUrlBtn');
+const insecureHelpBtn = document.getElementById('insecureHelpBtn');
+const chromeSettingsUrlInput = document.getElementById('chromeSettingsUrlInput');
+
 let lastCompletedRun = null;
 
 // --- Time Domain Chart (uPlot) ---
@@ -192,17 +201,30 @@ function connect() {
   const url = wsUrlInput.value.trim();
   if (!url) return;
 
+  const isHttps = window.location.protocol === 'https:';
+  const isWsInsecure = url.toLowerCase().startsWith('ws://');
+
   try {
     ws = new WebSocket(url);
     ws.binaryType = 'arraybuffer';
 
     ws.onopen = () => {
       isConnected = true;
+      closeInsecureContentModal();
       connectBtn.textContent = 'Disconnect';
       connectBtn.classList.replace('primary', 'secondary');
       document.getElementById('connStatus').classList.add('connected');
       document.getElementById('connLabel').textContent = 'CONNECTED — ESP32_Sensor';
       exportBtn.disabled = false;
+      
+      if (insecureHelpBtn) {
+        insecureHelpBtn.classList.add('allowed');
+        insecureHelpBtn.title = 'Insecure Content Allowed: ESP32 Connected';
+        insecureHelpBtn.innerHTML = `
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#22c55e" stroke-width="2.5" stroke-linecap="round"><path d="M20 6L9 17l-5-5"/></svg>
+          <span>WS Allowed</span>
+        `;
+      }
       
       // Reset DSP filter history on fresh connection
       p1 = null;
@@ -361,7 +383,11 @@ function connect() {
 
     ws.onerror = (error) => {
       console.error('WebSocket Error:', error);
-      alert('WebSocket connection failed. Ensure ESP32 is powered and connected.');
+      if (isHttps && isWsInsecure) {
+        showInsecureContentModal();
+      } else {
+        showToast('WebSocket connection failed. Ensure ESP32 is powered and connected.', 'warning');
+      }
       disconnect();
     };
 
@@ -371,6 +397,11 @@ function connect() {
 
   } catch (err) {
     console.error('Error establishing WebSocket:', err);
+    if (isHttps && isWsInsecure) {
+      showInsecureContentModal();
+    } else {
+      showToast('Error establishing WebSocket: ' + err.message, 'warning');
+    }
   }
 }
 
@@ -674,6 +705,74 @@ pdfPromptModal?.addEventListener('click', (e) => {
     }
   }
 });
+
+// --- Insecure Content (Mixed Content) Modal Logic ---
+function showInsecureContentModal() {
+  if (insecureContentModal) {
+    if (chromeSettingsUrlInput) {
+      const origin = encodeURIComponent(window.location.origin);
+      chromeSettingsUrlInput.value = `chrome://settings/content/siteDetails?site=${origin}`;
+    }
+    insecureContentModal.classList.add('open');
+    insecureContentModal.setAttribute('aria-hidden', 'false');
+  }
+}
+
+function closeInsecureContentModal() {
+  if (insecureContentModal) {
+    insecureContentModal.classList.remove('open');
+    insecureContentModal.setAttribute('aria-hidden', 'true');
+  }
+}
+
+closeInsecureModalBtn?.addEventListener('click', closeInsecureContentModal);
+
+insecureContentModal?.addEventListener('click', (e) => {
+  if (e.target === insecureContentModal) {
+    closeInsecureContentModal();
+  }
+});
+
+insecureHelpBtn?.addEventListener('click', () => {
+  showInsecureContentModal();
+});
+
+insecureReloadBtn?.addEventListener('click', () => {
+  sessionStorage.setItem('sensory_auto_connect', 'true');
+  window.location.reload();
+});
+
+insecureRetryBtn?.addEventListener('click', () => {
+  closeInsecureContentModal();
+  showToast('Retrying WebSocket connection to ESP32...', 'info');
+  connect();
+});
+
+copySettingsUrlBtn?.addEventListener('click', async () => {
+  if (chromeSettingsUrlInput) {
+    try {
+      await navigator.clipboard.writeText(chromeSettingsUrlInput.value);
+      showToast('Settings URL copied! Paste into address bar in a new tab.', 'success');
+    } catch {
+      chromeSettingsUrlInput.select();
+      document.execCommand('copy');
+      showToast('Settings URL copied to clipboard!', 'success');
+    }
+  }
+});
+
+// Show Insecure Content button whenever running on HTTPS
+if (window.location.protocol === 'https:') {
+  if (insecureHelpBtn) insecureHelpBtn.style.display = 'inline-flex';
+}
+
+// Auto-connect after page reload if user clicked 'Reload Page & Connect'
+if (sessionStorage.getItem('sensory_auto_connect') === 'true') {
+  sessionStorage.removeItem('sensory_auto_connect');
+  setTimeout(() => {
+    connect();
+  }, 600);
+}
 
 // Speed Logger Event Listeners
 speedLogRecordBtn?.addEventListener('click', () => {

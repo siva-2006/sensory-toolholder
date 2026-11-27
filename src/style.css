@@ -1929,3 +1929,306 @@ button.nav-item {
   box-shadow: 0 0 20px rgba(56, 189, 248, 0.6);
   transform: translateY(-1px);
 }
+
+/* ============================================================
+   HTTPS INSECURE CONTENT (MIXED CONTENT) MODAL & BUTTON
+   ============================================================ */
+.btn-insecure-shield {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background-color: rgba(245, 158, 11, 0.12);
+  border: 1px solid rgba(245, 158, 11, 0.4);
+  color: #f59e0b;
+  font-weight: 600;
+  font-size: 11.5px;
+  padding: 6px 12px;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: all var(--transition-fast);
+}
+
+.btn-insecure-shield:hover {
+  background-color: rgba(245, 158, 11, 0.22);
+  border-color: #f59e0b;
+  box-shadow: 0 0 12px rgba(245, 158, 11, 0.35);
+}
+
+.btn-insecure-shield.allowed {
+  background-color: rgba(34, 197, 94, 0.12);
+  border-color: rgba(34, 197, 94, 0.4);
+  color: #22c55e;
+}
+
+.btn-insecure-shield.allowed:hover {
+  background-color: rgba(34, 197, 94, 0.22);
+  border-color: #22c55e;
+  box-shadow: 0 0 12px rgba(34, 197, 94, 0.35);
+}
+
+.insecure-modal-dialog {
+  max-width: 620px;
+}
+
+.insecure-modal-header {
+  border-bottom: 1px solid rgba(245, 158, 11, 0.3);
+}
+
+.insecure-alert-banner {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  background-color: rgba(245, 158, 11, 0.1);
+  border: 1px solid rgba(245, 158, 11, 0.35);
+  border-left: 4px solid #f59e0b;
+  border-radius: 8px;
+  padding: 12px 16px;
+  margin-bottom: 16px;
+}
+
+.insecure-alert-icon {
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+.insecure-alert-text strong {
+  display: block;
+  font-size: 13.5px;
+  color: #fbbf24;
+  margin-bottom: 4px;
+}
+
+.insecure-alert-text p {
+  font-size: 11.5px;
+  color: var(--text-label);
+  line-height: 1.45;
+  margin: 0;
+}
+
+.insecure-alert-text code {
+  background-color: rgba(0, 0, 0, 0.3);
+  padding: 1px 5px;
+  border-radius: 4px;
+  color: #fef08a;
+  font-family: var(--font-mono);
+  font-size: 11px;
+}
+
+/* Diagram visualization */
+.insecure-diagram {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background-color: rgba(11, 15, 25, 0.8);
+  border: 1px solid var(--border-card);
+  border-radius: 8px;
+  padding: 12px 18px;
+  margin-bottom: 16px;
+  gap: 10px;
+}
+
+.diag-node {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+}
+
+.diag-badge {
+  font-size: 10.5px;
+  font-weight: 700;
+  padding: 3px 8px;
+  border-radius: 4px;
+  letter-spacing: 0.5px;
+}
+
+.diag-badge.secure {
+  background-color: rgba(34, 197, 94, 0.15);
+  color: #4ade80;
+  border: 1px solid rgba(34, 197, 94, 0.4);
+}
+
+.diag-badge.local {
+  background-color: rgba(56, 189, 248, 0.15);
+  color: #38bdf8;
+  border: 1px solid rgba(56, 189, 248, 0.4);
+}
+
+.diag-label {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--text-secondary);
+}
+
+.diag-arrow-blocked {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3px;
+  flex: 1;
+  max-width: 170px;
+}
+
+.diag-cross {
+  font-size: 10.5px;
+  font-weight: 800;
+  color: #ef4444;
+  letter-spacing: 0.5px;
+  background-color: rgba(239, 68, 68, 0.15);
+  padding: 1px 7px;
+  border-radius: 4px;
+  border: 1px solid rgba(239, 68, 68, 0.4);
+}
+
+.diag-line {
+  width: 100%;
+  height: 2px;
+  background: repeating-linear-gradient(90deg, #ef4444, #ef4444 6px, transparent 6px, transparent 10px);
+}
+
+.diag-sub {
+  font-size: 9.5px;
+  color: #ef4444;
+  text-transform: uppercase;
+  font-weight: 600;
+}
+
+/* Steps list */
+.insecure-steps-heading {
+  font-size: 12.5px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  color: var(--text-primary);
+  margin: 0 0 10px 0;
+}
+
+.insecure-steps-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-bottom: 16px;
+}
+
+.insecure-step-card {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  background-color: rgba(22, 28, 45, 0.6);
+  border: 1px solid var(--border-card);
+  border-radius: 8px;
+  padding: 10px 14px;
+  transition: border-color var(--transition-fast);
+}
+
+.insecure-step-card:hover {
+  border-color: rgba(56, 189, 248, 0.4);
+}
+
+.step-num {
+  width: 24px;
+  height: 24px;
+  background-color: rgba(56, 189, 248, 0.2);
+  color: #38bdf8;
+  border: 1px solid rgba(56, 189, 248, 0.5);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 12px;
+  font-weight: 800;
+  flex-shrink: 0;
+  margin-top: 1px;
+}
+
+.step-content strong {
+  display: block;
+  font-size: 12px;
+  color: var(--text-primary);
+  margin-bottom: 3px;
+}
+
+.step-content p {
+  font-size: 11px;
+  color: var(--text-label);
+  line-height: 1.4;
+  margin: 0;
+}
+
+.step-content code {
+  background-color: rgba(0, 0, 0, 0.35);
+  padding: 1px 4px;
+  border-radius: 3px;
+  font-family: var(--font-mono);
+  color: #38bdf8;
+}
+
+.kbd-badge {
+  display: inline-block;
+  padding: 0 4px;
+  border-radius: 4px;
+  background-color: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  font-size: 11px;
+}
+
+/* Tip & direct URL copy box */
+.insecure-tip-box {
+  background-color: rgba(15, 23, 42, 0.8);
+  border: 1px dashed rgba(56, 189, 248, 0.35);
+  border-radius: 8px;
+  padding: 10px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.insecure-tip-header {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 11.5px;
+  color: #38bdf8;
+}
+
+.insecure-copy-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.insecure-url-input {
+  flex: 1;
+  background-color: rgba(0, 0, 0, 0.5);
+  border: 1px solid var(--border-card);
+  border-radius: 6px;
+  padding: 6px 10px;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--text-primary);
+  outline: none;
+}
+
+.insecure-url-input:focus {
+  border-color: #38bdf8;
+}
+
+.btn-copy-settings {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 6px 12px;
+  font-size: 11.5px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.insecure-modal-footer {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 12px;
+  padding: 14px 20px;
+  background-color: var(--bg-sidebar);
+  border-top: 1px solid var(--border-topbar);
+}
