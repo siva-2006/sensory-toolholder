@@ -108,4 +108,4 @@ Generates optimized static assets in the `dist/` directory ready to be served by
 ---
 
 ## License
-MIT License. Developed for advanced spindle health diagnostics and sensor-integrated tool holder research.
+Licensed under the Apache License, Version 2.0 (the "License"); you may not use this file except in compliance with the License. See the [LICENSE](LICENSE) file for full details. Developed for advanced spindle health diagnostics and sensor-integrated tool holder research.
