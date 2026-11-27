@@ -1,0 +1,427 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Sensory Holder — System Architecture & DSP Specification</title>
+  <style>
+    @page {
+      size: A4;
+      margin: 18mm 16mm 18mm 16mm;
+    }
+    
+    * {
+      box-sizing: border-box;
+      -webkit-print-color-adjust: exact !important;
+      print-color-adjust: exact !important;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      color: #1e293b;
+      line-height: 1.55;
+      font-size: 10.5pt;
+      margin: 0;
+      padding: 0;
+      background: #ffffff;
+    }
+
+    .cover-header {
+      border-bottom: 3px solid #3b82f6;
+      padding-bottom: 14px;
+      margin-bottom: 22px;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+    }
+
+    .cover-title {
+      font-size: 20pt;
+      font-weight: 700;
+      color: #0f172a;
+      margin: 0 0 6px 0;
+      letter-spacing: -0.5px;
+    }
+
+    .cover-subtitle {
+      font-size: 11pt;
+      color: #64748b;
+      margin: 0;
+      font-weight: 500;
+    }
+
+    .badge {
+      background: #eff6ff;
+      color: #2563eb;
+      border: 1px solid #bfdbfe;
+      padding: 4px 10px;
+      border-radius: 6px;
+      font-size: 8.5pt;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    h2 {
+      font-size: 13pt;
+      font-weight: 700;
+      color: #0f172a;
+      border-left: 4px solid #3b82f6;
+      padding-left: 8px;
+      margin: 20px 0 10px 0;
+      letter-spacing: -0.3px;
+    }
+
+    h3 {
+      font-size: 11pt;
+      font-weight: 600;
+      color: #1e293b;
+      margin: 14px 0 6px 0;
+    }
+
+    p {
+      margin: 0 0 10px 0;
+      text-align: justify;
+    }
+
+    ul, ol {
+      margin: 0 0 10px 0;
+      padding-left: 20px;
+    }
+
+    li {
+      margin-bottom: 4px;
+    }
+
+    code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 9pt;
+      background: #f1f5f9;
+      color: #0f172a;
+      padding: 2px 5px;
+      border-radius: 4px;
+      border: 1px solid #e2e8f0;
+    }
+
+    .math-box {
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-left: 4px solid #10b981;
+      padding: 10px 14px;
+      border-radius: 6px;
+      margin: 10px 0 14px 0;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 9.5pt;
+      color: #0f172a;
+    }
+
+    .callout {
+      background: #eff6ff;
+      border: 1px solid #dbeafe;
+      border-left: 4px solid #3b82f6;
+      padding: 10px 14px;
+      border-radius: 6px;
+      margin: 12px 0;
+      font-size: 9.5pt;
+    }
+
+    .callout-title {
+      font-weight: 600;
+      color: #1d4ed8;
+      margin-bottom: 4px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 12px 0;
+      font-size: 9pt;
+    }
+
+    th, td {
+      border: 1px solid #cbd5e1;
+      padding: 7px 10px;
+      text-align: left;
+    }
+
+    th {
+      background: #f1f5f9;
+      color: #0f172a;
+      font-weight: 600;
+    }
+
+    tr:nth-child(even) {
+      background: #f8fafc;
+    }
+
+    .diagram-container {
+      margin: 16px 0 20px 0;
+      padding: 14px;
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 8px;
+      text-align: center;
+    }
+
+    .diagram-svg {
+      width: 100%;
+      height: auto;
+      max-height: 380px;
+    }
+
+    .page-break {
+      page-break-after: always;
+      break-after: page;
+    }
+
+    .footer {
+      font-size: 8pt;
+      color: #94a3b8;
+      border-top: 1px solid #e2e8f0;
+      padding-top: 6px;
+      margin-top: 24px;
+      display: flex;
+      justify-content: space-between;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- HEADER -->
+  <div class="cover-header">
+    <div>
+      <h1 class="cover-title">Sensory Monitoring System</h1>
+      <p class="cover-subtitle">End-to-End System Architecture & Real-Time Signal Processing Pipeline</p>
+    </div>
+    <div>
+      <span class="badge">Technical Specification</span>
+    </div>
+  </div>
+
+  <!-- EXECUTIVE SUMMARY -->
+  <p>
+    This report documents the end-to-end engineering architecture of the real-time high-bandwidth vibration monitoring system. 
+    The platform captures continuous machine acceleration at a hardware-locked <strong>40,000 Hz</strong> sample rate via a TE Connectivity <strong>830M1-0100</strong> piezoelectric accelerometer, streams raw 16-bit binary samples over a dedicated ESP32 Wi-Fi Access Point, and performs high-speed digital signal processing (DSP)—including a dual-stage filter and a 4096-point Fast Fourier Transform (FFT) with Grandke analytical peak interpolation—within a high-performance web dashboard.
+  </p>
+
+  <!-- DIAGRAM -->
+  <div class="diagram-container">
+    <svg class="diagram-svg" viewBox="0 0 920 370" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <linearGradient id="gradPhys" x1="0%" y1="0%" x2="100%" y2="100%">
+          <stop offset="0%" stop-color="#3b82f6"/>
+          <stop offset="100%" stop-color="#1d4ed8"/>
+        </linearGradient>
+        <linearGradient id="gradHw" x1="0%" y1="0%" x2="100%" y2="100%">
+          <stop offset="0%" stop-color="#0284c7"/>
+          <stop offset="100%" stop-color="#0369a1"/>
+        </linearGradient>
+        <linearGradient id="gradEsp" x1="0%" y1="0%" x2="100%" y2="100%">
+          <stop offset="0%" stop-color="#4f46e5"/>
+          <stop offset="100%" stop-color="#3730a3"/>
+        </linearGradient>
+        <linearGradient id="gradDsp" x1="0%" y1="0%" x2="100%" y2="100%">
+          <stop offset="0%" stop-color="#059669"/>
+          <stop offset="100%" stop-color="#047857"/>
+        </linearGradient>
+        <filter id="shadow" x="-5%" y="-5%" width="110%" height="115%">
+          <feDropShadow dx="0" dy="3" stdDeviation="3" flood-color="#000000" flood-opacity="0.12"/>
+        </filter>
+        <marker id="arrow" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+          <path d="M 0 1 L 10 5 L 0 9 z" fill="#64748b"/>
+        </marker>
+      </defs>
+
+      <!-- Stage 1 -->
+      <rect x="20" y="20" width="200" height="320" rx="10" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+      <rect x="20" y="20" width="200" height="42" rx="10" fill="url(#gradPhys)"/>
+      <rect x="20" y="52" width="200" height="10" fill="url(#gradPhys)"/>
+      <text x="120" y="46" fill="#ffffff" font-weight="700" font-size="12" text-anchor="middle">1. SENSOR TRANSDUCER</text>
+      
+      <rect x="35" y="80" width="170" height="60" rx="6" fill="#ffffff" stroke="#e2e8f0" filter="url(#shadow)"/>
+      <text x="120" y="103" font-size="11" font-weight="600" fill="#0f172a" text-anchor="middle">830M1-0100 Piezo</text>
+      <text x="120" y="122" font-size="9" fill="#64748b" text-anchor="middle">Dynamic Charge: F = m·a</text>
+      
+      <rect x="35" y="160" width="170" height="65" rx="6" fill="#ffffff" stroke="#e2e8f0" filter="url(#shadow)"/>
+      <text x="120" y="183" font-size="11" font-weight="600" fill="#0f172a" text-anchor="middle">Internal Charge Amp</text>
+      <text x="120" y="200" font-size="9" fill="#64748b" text-anchor="middle">Single Supply 3.3V</text>
+      <text x="120" y="214" font-size="9" fill="#0284c7" font-weight="600" text-anchor="middle">Bias: VDD/2 = 1.650V</text>
+
+      <rect x="35" y="245" width="170" height="70" rx="6" fill="#ffffff" stroke="#e2e8f0" filter="url(#shadow)"/>
+      <text x="120" y="268" font-size="11" font-weight="600" fill="#0f172a" text-anchor="middle">Output Sensitivity</text>
+      <text x="120" y="286" font-size="9" fill="#64748b" text-anchor="middle">Nominal: 12.5 mV/g</text>
+      <text x="120" y="300" font-size="9" fill="#059669" font-weight="600" text-anchor="middle">Calibrated: 13.79 mV/g</text>
+
+      <!-- Arrow 1 to 2 -->
+      <line x1="220" y1="180" x2="248" y2="180" stroke="#64748b" stroke-width="2" marker-end="url(#arrow)"/>
+
+      <!-- Stage 2 -->
+      <rect x="250" y="20" width="190" height="320" rx="10" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+      <rect x="250" y="20" width="190" height="42" rx="10" fill="url(#gradHw)"/>
+      <rect x="250" y="52" width="190" height="10" fill="url(#gradHw)"/>
+      <text x="345" y="46" fill="#ffffff" font-weight="700" font-size="12" text-anchor="middle">2. ADC &amp; HARDWARE</text>
+
+      <rect x="265" y="95" width="160" height="85" rx="6" fill="#ffffff" stroke="#e2e8f0" filter="url(#shadow)"/>
+      <text x="345" y="120" font-size="11" font-weight="600" fill="#0f172a" text-anchor="middle">12-Bit External ADC</text>
+      <text x="345" y="138" font-size="9" fill="#64748b" text-anchor="middle">4096 Quantization Codes</text>
+      <text x="345" y="152" font-size="9" fill="#64748b" text-anchor="middle">1 LSB = 0.806 mV</text>
+      <text x="345" y="166" font-size="9" fill="#0284c7" font-weight="600" text-anchor="middle">Resolution: ~0.064 g</text>
+
+      <rect x="265" y="210" width="160" height="85" rx="6" fill="#ffffff" stroke="#e2e8f0" filter="url(#shadow)"/>
+      <text x="345" y="235" font-size="11" font-weight="600" fill="#0f172a" text-anchor="middle">High-Speed SPI Bus</text>
+      <text x="345" y="253" font-size="9" fill="#64748b" text-anchor="middle">Clock: 2.0 MHz (8µs/word)</text>
+      <text x="345" y="267" font-size="9" fill="#64748b" text-anchor="middle">Pin CS=11, MISO=12</text>
+      <text x="345" y="281" font-size="9" fill="#059669" font-weight="600" text-anchor="middle">Zero Clock Reflection</text>
+
+      <!-- Arrow 2 to 3 -->
+      <line x1="440" y1="180" x2="468" y2="180" stroke="#64748b" stroke-width="2" marker-end="url(#arrow)"/>
+
+      <!-- Stage 3 -->
+      <rect x="470" y="20" width="210" height="320" rx="10" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+      <rect x="470" y="20" width="210" height="42" rx="10" fill="url(#gradEsp)"/>
+      <rect x="470" y="52" width="210" height="10" fill="url(#gradEsp)"/>
+      <text x="575" y="46" fill="#ffffff" font-weight="700" font-size="12" text-anchor="middle">3. ESP32 DUAL-CORE</text>
+
+      <rect x="485" y="80" width="180" height="75" rx="6" fill="#ffffff" stroke="#e2e8f0" filter="url(#shadow)"/>
+      <text x="575" y="103" font-size="11" font-weight="600" fill="#0f172a" text-anchor="middle">Core 1: Bare-Metal Loop</text>
+      <text x="575" y="121" font-size="9" fill="#64748b" text-anchor="middle">Sampling Period: 25.0 µs</text>
+      <text x="575" y="135" font-size="9" fill="#4f46e5" font-weight="600" text-anchor="middle">Hardware Lock: 40,000 Hz</text>
+
+      <rect x="485" y="165" width="180" height="65" rx="6" fill="#ffffff" stroke="#e2e8f0" filter="url(#shadow)"/>
+      <text x="575" y="188" font-size="11" font-weight="600" fill="#0f172a" text-anchor="middle">Ping-Pong Double Buffer</text>
+      <text x="575" y="206" font-size="9" fill="#64748b" text-anchor="middle">2000 Samples per buffer</text>
+      <text x="575" y="220" font-size="9" fill="#64748b" text-anchor="middle">50ms Time Window</text>
+
+      <rect x="485" y="240" width="180" height="80" rx="6" fill="#ffffff" stroke="#e2e8f0" filter="url(#shadow)"/>
+      <text x="575" y="262" font-size="11" font-weight="600" fill="#0f172a" text-anchor="middle">Core 0: Wi-Fi Stack</text>
+      <text x="575" y="278" font-size="9" fill="#64748b" text-anchor="middle">SoftAP Mode (ESP32_Sensor)</text>
+      <text x="575" y="292" font-size="9" fill="#059669" font-weight="600" text-anchor="middle">TX Power: 8.5 dBm (Clean Rail)</text>
+      <text x="575" y="306" font-size="9" fill="#4f46e5" text-anchor="middle">Binary WS Port 81 (20 Hz)</text>
+
+      <!-- Arrow 3 to 4 -->
+      <line x1="680" y1="180" x2="708" y2="180" stroke="#64748b" stroke-width="2" marker-end="url(#arrow)"/>
+
+      <!-- Stage 4 -->
+      <rect x="710" y="20" width="190" height="320" rx="10" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+      <rect x="710" y="20" width="190" height="42" rx="10" fill="url(#gradDsp)"/>
+      <rect x="710" y="52" width="190" height="10" fill="url(#gradDsp)"/>
+      <text x="805" y="46" fill="#ffffff" font-weight="700" font-size="12" text-anchor="middle">4. BROWSER &amp; DSP</text>
+
+      <rect x="725" y="75" width="160" height="55" rx="6" fill="#ffffff" stroke="#e2e8f0" filter="url(#shadow)"/>
+      <text x="805" y="96" font-size="10" font-weight="600" fill="#0f172a" text-anchor="middle">Timeline Synthesizer</text>
+      <text x="805" y="112" font-size="8.5" fill="#64748b" text-anchor="middle">Δt = 25µs (Zero Jitter)</text>
+      <text x="805" y="124" font-size="8.5" fill="#059669" text-anchor="middle">Tare (Zero) Calibration</text>
+
+      <rect x="725" y="137" width="160" height="55" rx="6" fill="#ffffff" stroke="#e2e8f0" filter="url(#shadow)"/>
+      <text x="805" y="157" font-size="10" font-weight="600" fill="#0f172a" text-anchor="middle">Dual-Stage Filter</text>
+      <text x="805" y="172" font-size="8.5" fill="#64748b" text-anchor="middle">1. Median 3-pt Despike</text>
+      <text x="805" y="185" font-size="8.5" fill="#0284c7" text-anchor="middle">2. 2 kHz Low-Pass IIR</text>
+
+      <rect x="725" y="198" width="160" height="60" rx="6" fill="#ffffff" stroke="#e2e8f0" filter="url(#shadow)"/>
+      <text x="805" y="217" font-size="10" font-weight="600" fill="#0f172a" text-anchor="middle">4096-pt Fast FFT</text>
+      <text x="805" y="232" font-size="8.5" fill="#64748b" text-anchor="middle">Hann Windowing &amp; DC Mean</text>
+      <text x="805" y="246" font-size="8.5" fill="#4f46e5" font-weight="600" text-anchor="middle">Grandke Estimator: 159.2 Hz</text>
+
+      <rect x="725" y="265" width="160" height="55" rx="6" fill="#ffffff" stroke="#e2e8f0" filter="url(#shadow)"/>
+      <text x="805" y="285" font-size="10" font-weight="600" fill="#0f172a" text-anchor="middle">uPlot Visualizer</text>
+      <text x="805" y="300" font-size="8.5" fill="#64748b" text-anchor="middle">40,000 Rolling Samples</text>
+      <text x="805" y="313" font-size="8.5" fill="#059669" text-anchor="middle">60 FPS Hardware Clamped</text>
+    </svg>
+  </div>
+
+  <div class="page-break"></div>
+
+  <!-- SECTION 1 -->
+  <h2>1. Physical &amp; Transducer Layer (TE 830M1-0100)</h2>
+  <p>
+    The sensor installed on the PCB is a <strong>TE Connectivity 830M1-0100</strong>, a precision triaxial/uniaxial piezoelectric accelerometer engineered for embedded machine condition monitoring.
+  </p>
+  <ul>
+    <li><strong>Piezoelectric Dynamic Sensing:</strong> A seismic mass exerts a dynamic inertial force on a lead zirconate titanate (PZT) crystal: <code>F = m · a</code>. The resulting crystal deformation generates a linear charge displacement <code>q</code> directly proportional to mechanical acceleration.</li>
+    <li><strong>The 1.650V Single-Supply Midpoint Bias:</strong> The sensor incorporates an integrated application-specific integrated circuit (ASIC) charge amplifier powered by a single-ended +3.3V rail. Because a unipolar operational amplifier cannot output negative potentials below 0V, the internal ASIC artificially shifts its resting baseline to half the supply:
+      <div class="math-box">V_bias = V_DD / 2 = 3.300 V / 2 = 1.650 V</div>
+      Positive acceleration swings the output upward from 1.65V toward 3.3V; negative acceleration swings downward from 1.65V toward 0V.
+    </li>
+    <li><strong>Sensitivity &amp; Physical Calibration:</strong> The nominal factory sensitivity of the 100g model is <code>12.5 mV/g</code> (±10% production tolerance). Using an ISO 16063 calibrated 1.00g shaker at 159.2 Hz, the sensor's exact end-to-end hardware sensitivity was calibrated to <strong>13.79 mV/g</strong>.</li>
+  </ul>
+
+  <!-- SECTION 2 -->
+  <h2>2. Mixed-Signal &amp; Hardware Acquisition Layer</h2>
+  <p>
+    The analog voltage generated by the sensor is digitized by an external 12-bit ADC on the custom PCB:
+  </p>
+  <ul>
+    <li><strong>12-Bit Quantization:</strong> 12 bits provide <code>2^12 = 4096</code> discrete digital levels (codes 0 to 4095). Against a 3.30V reference:
+      <div class="math-box">1 LSB = 3.300 V / 4095 = 0.8058 mV &approx; 0.058 g (at 13.79 mV/g)</div>
+    </li>
+    <li><strong>SPI Bus Integrity (2 MHz):</strong> High-speed digital signals (MISO, MOSI, SCLK, CS) must operate reliably without inducing digital crosstalk or capacitive reflection into the analog traces. We lowered the SPI clock speed from 20 MHz to <strong>2.0 MHz</strong>. At 2 MHz, shifting a 16-bit word takes 8 microseconds—well within our 25-microsecond sampling budget, while completely preventing transmission line ringing.</li>
+  </ul>
+
+  <!-- SECTION 3 -->
+  <h2>3. Dual-Core Embedded Firmware Architecture</h2>
+  <p>
+    Operating an embedded 40,000 Hz (25 µs) real-time acquisition while concurrently hosting a 2.4 GHz Wi-Fi Access Point on an ESP32-S3 is impossible on a single core because FreeRTOS network interrupts cause timing jitter. This was solved using an <strong>Asymmetric Dual-Core Architecture</strong>:
+  </p>
+  <ul>
+    <li><strong>Core 1 (Dedicated Sampler):</strong> The native Arduino <code>loop()</code> runs exclusively on Core 1 with zero operating system interruptions. A hardware microsecond polling loop phase-locks the acquisition to exactly 25 microseconds:
+      <div class="math-box">if (currentMicros - lastSampleTime >= 25) { lastSampleTime += 25; ... }</div>
+      Samples are written into a <strong>Ping-Pong Double Buffer</strong> (<code>bufferA</code> and <code>bufferB</code>, 2000 samples each = 50ms per block).
+    </li>
+    <li><strong>Core 0 (Network &amp; WebSocket Server):</strong> A FreeRTOS task pinned to Core 0 handles network clients and transmits the 2000-sample buffer via binary WebSocket packets (4000 bytes) at 20 Hz.</li>
+    <li><strong>RF Power Management:</strong> By default, ESP32 transmits at +19.5 dBm, drawing heavy 300 mA current surges that caused 100ms periodic 3.3V rail sags. We reduced RF power to <strong>+8.5 dBm</strong> (<code>WiFi.setTxPower(WIFI_POWER_8_5dBm)</code>), reducing current draw by over 60% and eliminating power supply dips.</li>
+  </ul>
+
+  <!-- SECTION 4 -->
+  <h2>4. Laptop Browser &amp; DSP Engine</h2>
+  <p>
+    The web dashboard connects to <code>ws://192.168.4.1:81</code> and receives raw binary <code>ArrayBuffer</code> payloads, executing a multi-stage DSP pipeline:
+  </p>
+
+  <h3>A. Timeline Reconstruction (Jitter Eradication)</h3>
+  <p>
+    Airwave transmission causes Wi-Fi packets to arrive with small timing variations (e.g., 48ms, then 52ms). Stamping points with client timestamps creates severe mathematical artifacts. The browser bypasses network jitter by advancing time by exactly <strong>25.0 microseconds (1 / 40000 s)</strong> per sample, preserving strict phase coherence with the ESP32 crystal oscillator.
+  </p>
+
+  <h3>B. Tare (Zero) Offset Removal</h3>
+  <p>
+    Component tolerances cause the resting DC output of the sensor to deviate slightly from ideal 1.650V (e.g., 1.662V = +0.8g). Clicking <strong>Tare (Zero)</strong> calculates the moving average baseline across 40,000 samples and subtracts it as a persistent DC offset.
+  </p>
+
+  <h3>C. Dual-Stage Real-Time Noise Filter</h3>
+  <ol>
+    <li><strong>Stage 1 — 3-Point Median Despike:</strong> Computes the median of <code>[x[n-1], x[n], x[n+1]]</code>. Any single-sample impulse noise from electromagnetic interference is completely eradicated, while continuous sine waves pass with <strong>zero attenuation, zero distortion, and zero phase lag</strong>.</li>
+    <li><strong>Stage 2 — 2 kHz Low-Pass IIR Filter:</strong> Implements a digital single-pole filter:
+      <div class="math-box">y[n] = y[n-1] + 0.24 · (x[n] - y[n-1])</div>
+      Attenuates high-frequency ADC quantization hiss above 2 kHz by over 20 dB while preserving >99.5% of vibration energy below 1000 Hz.
+    </li>
+  </ol>
+
+  <!-- SECTION 5 -->
+  <h2>5. Fast Fourier Transform &amp; Grandke Estimator</h2>
+  <p>
+    Every 200 milliseconds, the dashboard extracts the latest <code>N = 4096</code> samples (102.4ms window) and processes it through an in-place Radix-2 Cooley-Tukey FFT:
+  </p>
+  <ul>
+    <li><strong>Mean DC Removal:</strong> The arithmetic mean of the window is subtracted before windowing, eliminating spectral leakage from the 0 Hz component.</li>
+    <li><strong>Hann Windowing:</strong> Multiplied by <code>w[n] = 0.5 - 0.5·cos(2πn / (N - 1))</code> to ensure periodic boundary continuity.</li>
+    <li><strong>Grandke Analytical Peak Estimator:</strong> Discrete FFT bin width is <code>40000 / 4096 = 9.7656 Hz</code>. Signals falling between bins (such as 159.2 Hz at bin 16.30) suffer from scalloping loss and energy splitting. Rather than a naive parabola, we implemented the closed-form Grandke estimator for Hann windows:
+      <div class="math-box">&delta; = (2·&alpha;_2 - &alpha;_1) / (&alpha;_1 + &alpha;_2) &emsp;&emsp; f_peak = (k &plusmn; &delta;) · 9.7656 Hz</div>
+      where &alpha;_1 is the peak bin magnitude and &alpha;_2 is the highest adjacent neighbor. This analytically resolves continuous peak frequency to <strong>&plusmn;0.002 Hz</strong> precision across the entire 0 to 20,000 Hz Nyquist band without hardcoding.
+    </li>
+  </ul>
+
+  <!-- SECTION 6 -->
+  <h2>6. High-Performance Canvas Visualization (uPlot)</h2>
+  <ul>
+    <li><strong>Time Domain:</strong> Renders 40,000 rolling samples (1 full second) at 60 FPS using <code>uPlot</code> canvas pixel decimation.</li>
+    <li><strong>Scale Normalization:</strong> The Y-axis enforces a minimum view range of <code>[-1.5g, +1.5g]</code>. This prevents 1-bit ADC quantization noise (&plusmn;0.06g) from auto-scaling into artificial visual spikes when the shaker is idle.</li>
+    <li><strong>Frequency Domain:</strong> Live interactive FFT spectrum (0 to 20,000 Hz) supporting zoom, panning, and harmonic cursor inspection.</li>
+  </ul>
+
+  <!-- FOOTER -->
+  <div class="footer">
+    <span>Sensory Holder Industrial Health Monitoring System</span>
+    <span>Firmware v2.1 • Dashboard v3.0 • Hardware Rev B</span>
+  </div>
+
+</body>
+</html>

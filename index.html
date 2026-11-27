@@ -1,0 +1,563 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Sensory Pro Monitor</title>
+    <link rel="icon" type="image/svg+xml" href="/logo.svg" />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/src/style.css">
+  </head>
+  <body>
+
+    <!-- SVG Icon Sprite (inline so symbols are accessible everywhere) -->
+    <div style="display:none" aria-hidden="true">
+      <svg xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <symbol id="icon-waveform" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+            <rect x="2" y="10" width="3" height="8" rx="1"/>
+            <rect x="8" y="5" width="3" height="13" rx="1"/>
+            <rect x="14" y="8" width="3" height="10" rx="1"/>
+            <rect x="20" y="6" width="2" height="12" rx="1"/>
+          </symbol>
+          <symbol id="icon-frequency" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M2,12 C4,12 4,6 6,6 C8,6 8,18 10,18 C12,18 12,6 14,6 C16,6 16,18 18,18 C20,18 20,12 22,12"/>
+          </symbol>
+          <symbol id="icon-amplitude" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="12" y1="20" x2="12" y2="4"/>
+            <polyline points="6,10 12,4 18,10"/>
+            <path d="M6,16 C8,14 10,15 12,14 C14,13 16,14 18,16" stroke-opacity="0.5"/>
+          </symbol>
+          <symbol id="icon-minmax" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="8" y1="18" x2="8" y2="6"/>
+            <polyline points="4,10 8,6 12,10"/>
+            <line x1="16" y1="6" x2="16" y2="18"/>
+            <polyline points="12,14 16,18 20,14"/>
+          </symbol>
+          <symbol id="icon-voltage" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M13,2 L4.5,13.5 L11,13.5 L11,22 L19.5,10.5 L13,10.5 Z"/>
+          </symbol>
+          <symbol id="icon-dashboard" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="3" y="3" width="8" height="8" rx="1"/>
+            <rect x="13" y="3" width="8" height="8" rx="1"/>
+            <rect x="3" y="13" width="8" height="8" rx="1"/>
+            <rect x="13" y="13" width="8" height="8" rx="1"/>
+          </symbol>
+          <symbol id="icon-trend" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="3,17 9,11 13,15 21,7"/>
+            <polyline points="17,7 21,7 21,11"/>
+          </symbol>
+          <symbol id="icon-alarms" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M18,8 A6,6 0 0,0 6,8 C6,15 3,17 3,17 L21,17 C21,17 18,15 18,8"/>
+            <line x1="13.73" y1="21" x2="10.27" y2="21"/>
+          </symbol>
+          <symbol id="icon-settings" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="3"/>
+            <path d="M19.4,15 a1.65,1.65 0 0,0 .33,1.82 l.06,.06 a2,2 0 0,1 -2.83,2.83 l-.06-.06 a1.65,1.65 0 0,0 -2.82,1.17 V21 a2,2 0 0,1 -4,0 v-.09 a1.65,1.65 0 0,0 -1.08-1.52 1.65,1.65 0 0,0 -1.82.33 l-.06.06 a2,2 0 0,1 -2.83,-2.83 l.06-.06 A1.65,1.65 0 0,0 4.68,15 a1.65,1.65 0 0,0 -1.51,-1 H3 a2,2 0 0,1 0,-4 h.09 A1.65,1.65 0 0,0 4.6,9 a1.65,1.65 0 0,0 -.33,-1.82 l-.06-.06 a2,2 0 0,1 2.83,-2.83 l.06.06 A1.65,1.65 0 0,0 9,4.68 a1.65,1.65 0 0,0 1,-1.51 V3 a2,2 0 0,1 4,0 v.09 a1.65,1.65 0 0,0 1,1.51 a1.65,1.65 0 0,0 1.82,-.33 l.06,-.06 a2,2 0 0,1 2.83,2.83 l-.06.06 A1.65,1.65 0 0,0 19.4,9 a1.65,1.65 0 0,0 1.51,1 H21 a2,2 0 0,1 0,4 h-.09 a1.65,1.65 0 0,0 -1.51,1 z"/>
+          </symbol>
+          <symbol id="icon-gauge" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 2a10 10 0 1 0 10 10"/>
+            <path d="M12 12l5-5"/>
+            <circle cx="12" cy="12" r="2"/>
+          </symbol>
+        </defs>
+      </svg>
+    </div>
+
+    <!-- ===================== SIDEBAR ===================== -->
+    <aside class="sidebar">
+      <!-- Logo Area -->
+      <div class="sidebar-logo">
+        <div class="sidebar-logo-icon">
+          <img src="/logo.svg" alt="Sensory Logo" width="32" height="32" />
+        </div>
+        <div class="sidebar-logo-text">
+          <span class="sidebar-logo-brand">SENSORY</span>
+          <span class="sidebar-logo-sub">PRO MONITOR</span>
+        </div>
+      </div>
+
+      <!-- Navigation -->
+      <nav class="sidebar-nav">
+        <button class="nav-item active" data-page="dashboard" title="Dashboard">
+          <svg class="nav-icon" aria-hidden="true"><use href="#icon-dashboard"/></svg>
+          <span>Dashboard</span>
+        </button>
+        <button class="nav-item" data-page="trends" title="Trend Analysis">
+          <svg class="nav-icon" aria-hidden="true"><use href="#icon-trend"/></svg>
+          <span>Trend Analysis</span>
+        </button>
+        <button class="nav-item" data-page="alarms" title="Alarms">
+          <svg class="nav-icon" aria-hidden="true"><use href="#icon-alarms"/></svg>
+          <span>Alarms</span>
+        </button>
+        <button class="nav-item" data-page="settings" title="Settings">
+          <svg class="nav-icon" aria-hidden="true"><use href="#icon-settings"/></svg>
+          <span>Settings</span>
+        </button>
+
+        <div class="sidebar-nav-divider"></div>
+
+        <button id="sidebarToggleBtn" class="sidebar-toggle-btn" title="Collapse Sidebar">
+          <svg class="toggle-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"></polyline></svg>
+          <span class="toggle-text">Collapse</span>
+        </button>
+      </nav>
+
+      <!-- Sensor Info Block -->
+      <div class="sidebar-sensor-info">
+        <div class="sensor-info-title">SENSOR INFO</div>
+        <div class="sensor-info-grid">
+          <span class="sensor-label">SENSOR</span>
+          <span class="sensor-value">830M1-0100</span>
+
+          <span class="sensor-label">MFR</span>
+          <span class="sensor-value">TE Connectivity</span>
+
+          <span class="sensor-label">AXIS</span>
+          <span class="sensor-value">Z-Axis</span>
+
+          <span class="sensor-label">RANGE</span>
+          <span class="sensor-value">±100 g</span>
+
+          <span class="sensor-label">SENSITIVITY</span>
+          <span class="sensor-value" id="sidebarSensValue">13.79 mV/g</span>
+
+          <span class="sensor-label">INTERFACE</span>
+          <span class="sensor-value">SPI → ESP32</span>
+
+          <span class="sensor-label">ADC BITS</span>
+          <span class="sensor-value">12-bit / 4096</span>
+
+          <span class="sensor-label">SAMPLE RATE</span>
+          <span class="sensor-value">40 kHz</span>
+
+          <span class="sensor-label">PROTOCOL</span>
+          <span class="sensor-value">WebSocket :81</span>
+        </div>
+      </div>
+
+      <!-- Version tag at bottom -->
+      <div class="sidebar-footer">
+        <span class="sidebar-version">v2.0 · TE Connectivity</span>
+      </div>
+    </aside>
+
+    <!-- ===================== MAIN SHELL ===================== -->
+    <div class="main-shell">
+
+      <!-- ============ TOP BAR ============ -->
+      <header class="topbar">
+        <!-- Left group: Breadcrumb & Connection status pill -->
+        <div class="topbar-left">
+          <div class="topbar-breadcrumb">
+            <span class="breadcrumb-root">Dashboard</span>
+            <span class="breadcrumb-sep">/</span>
+            <span class="breadcrumb-current">Live Monitor</span>
+          </div>
+
+          <div class="topbar-status">
+            <span class="conn-dot" id="connStatus"></span>
+            <span class="conn-label" id="connLabel">DISCONNECTED</span>
+          </div>
+        </div>
+
+        <!-- Controls (right aligned) -->
+        <div class="topbar-controls">
+          <input type="text" id="wsUrl" class="ws-input" value="ws://192.168.4.1:81" placeholder="ws://IP:PORT" title="WebSocket URL" />
+
+          <button id="connectBtn" class="ctrl-btn btn-connect" title="Connect / Disconnect">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M5,12 L19,12 M13,6 L19,12 L13,18"/></svg>
+            Connect
+          </button>
+
+          <button id="tareBtn" class="ctrl-btn btn-tare" title="Zero / Tare (Shift+Click to reset)">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><circle cx="12" cy="12" r="1"/><path d="M4,12 L8,12 M16,12 L20,12 M12,4 L12,8 M12,16 L12,20"/></svg>
+            Tare
+          </button>
+
+          <button id="calBtn" class="ctrl-btn btn-calibrate" title="Calibrate to 1g reference (Shift+Click to reset)">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><circle cx="12" cy="12" r="3"/><path d="M12,2 L12,5 M12,19 L12,22 M2,12 L5,12 M19,12 L22,12"/></svg>
+            Calibrate
+          </button>
+
+          <button id="filterBtn" class="ctrl-btn btn-filter" title="Toggle DSP filter on/off">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polygon points="22,3 2,3 10,12.46 10,19 14,21 14,12.46"/></svg>
+            Filter: ON
+          </button>
+
+          <button id="layoutBtn" class="ctrl-btn btn-layout" title="Toggle Split View (Side-by-Side for Screen Recording)">
+            <svg id="layoutIcon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><rect x="3" y="3" width="8" height="18" rx="2"/><rect x="13" y="3" width="8" height="18" rx="2"/></svg>
+            <span id="layoutBtnText">Split View</span>
+          </button>
+
+          <button id="recordBtn" class="ctrl-btn btn-record" title="Record Screen / Tab Video (Auto-save to WebM)">
+            <svg id="recordIcon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><circle cx="12" cy="12" r="5" fill="#EF4444"/><circle cx="12" cy="12" r="9" stroke="currentColor"/></svg>
+            <span id="recordBtnText">Record</span>
+          </button>
+
+          <button id="exportBtn" class="ctrl-btn btn-export" disabled title="Export recorded data to CSV">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21,15 L21,19 A2,2 0 0,1 19,21 L5,21 A2,2 0 0,1 3,19 L3,15"/><polyline points="7,10 12,15 17,10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+            Export CSV
+          </button>
+        </div>
+      </header>
+
+      <!-- ============ MAIN CONTENT ============ -->
+      <main class="content-area">
+
+        <!-- ---- ROW 1: KPI METRIC CARDS ---- -->
+        <section class="kpi-row">
+
+          <!-- Card 1: Sample Rate -->
+          <div class="kpi-card kpi-card--healthy">
+            <div class="kpi-card-header">
+              <svg class="kpi-icon" aria-hidden="true"><use href="#icon-waveform"/></svg>
+              <span class="kpi-label">SAMPLE RATE</span>
+            </div>
+            <div class="kpi-value-row">
+              <span class="kpi-value" id="freqValue">0</span>
+              <span class="kpi-unit">Hz</span>
+            </div>
+            <div class="kpi-sub">Hardware-locked · 40 kHz target</div>
+          </div>
+
+          <!-- Card 2: Peak Frequency -->
+          <div class="kpi-card kpi-card--healthy">
+            <div class="kpi-card-header">
+              <svg class="kpi-icon" aria-hidden="true"><use href="#icon-frequency"/></svg>
+              <span class="kpi-label">PEAK FREQUENCY</span>
+            </div>
+            <div class="kpi-value-row">
+              <span class="kpi-value" id="signalFreqValue">0.0</span>
+              <span class="kpi-unit">Hz</span>
+            </div>
+            <div class="kpi-sub">FFT dominant component</div>
+          </div>
+
+          <!-- Card 3: FFT Amplitude -->
+          <div class="kpi-card kpi-card--healthy">
+            <div class="kpi-card-header">
+              <svg class="kpi-icon" aria-hidden="true"><use href="#icon-amplitude"/></svg>
+              <span class="kpi-label">FFT AMPLITUDE</span>
+            </div>
+            <div class="kpi-value-row">
+              <span class="kpi-value" id="peakMagValue">0.00</span>
+              <span class="kpi-unit">g</span>
+            </div>
+            <div class="kpi-sub">Peak spectral magnitude</div>
+          </div>
+
+          <!-- Card 4: Max / Min -->
+          <div class="kpi-card kpi-card--healthy">
+            <div class="kpi-card-header">
+              <svg class="kpi-icon" aria-hidden="true"><use href="#icon-minmax"/></svg>
+              <span class="kpi-label">MAX / MIN</span>
+            </div>
+            <div class="kpi-value-row">
+              <span class="kpi-value kpi-value--split">
+                <span class="kpi-max" id="maxValue">0.00</span>
+                <span class="kpi-divider">/</span>
+                <span class="kpi-min" id="minValue">0.00</span>
+              </span>
+              <span class="kpi-unit">g</span>
+            </div>
+            <div class="kpi-sub">1-second rolling window</div>
+          </div>
+
+          <!-- Card 5: Hardware Bias -->
+          <div class="kpi-card kpi-card--healthy">
+            <div class="kpi-card-header">
+              <svg class="kpi-icon" aria-hidden="true"><use href="#icon-voltage"/></svg>
+              <span class="kpi-label">HARDWARE BIAS</span>
+            </div>
+            <div class="kpi-value-row">
+              <span class="kpi-value" id="biasVoltageValue">1.65</span>
+              <span class="kpi-unit">V</span>
+            </div>
+            <div class="kpi-sub">ADC raw: <span class="kpi-adc" id="rawAdcValue">2048</span></div>
+          </div>
+
+        </section>
+
+        <!-- ---- ROW 2: SPEED RUN DATA LOGGER CONSOLE ---- -->
+        <section class="speed-logger-bar" id="speedLoggerBar">
+          <div class="speed-logger-main">
+            <!-- Left: Title & Status -->
+            <div class="speed-logger-title-group">
+              <div class="speed-logger-icon">
+                <svg class="kpi-icon" aria-hidden="true"><use href="#icon-gauge"/></svg>
+              </div>
+              <div class="speed-logger-titles">
+                <div class="speed-logger-heading">
+                  <span class="speed-logger-title">SPEED RUN DATA LOGGER</span>
+                  <span id="speedLogStatusBadge" class="speed-log-badge ready">READY</span>
+                </div>
+                <span class="speed-logger-subtitle">40 kHz Synchronized Vibration Logging</span>
+              </div>
+            </div>
+
+            <!-- Middle: Controls -->
+            <div class="speed-logger-controls">
+              <!-- Target Speed input -->
+              <div class="speed-control-group">
+                <label for="targetRpmInput" class="speed-control-label">Target Speed</label>
+                <div class="speed-input-wrap">
+                  <input type="number" id="targetRpmInput" class="speed-log-input" value="1200" step="50" min="0" max="40000" placeholder="1200" />
+                  <span class="speed-input-unit">RPM</span>
+                </div>
+                <button type="button" id="autoDetectRpmBtn" class="speed-log-btn-auto" title="Click to auto-populate from live dominant FFT frequency">
+                  ⚡ Auto-Detect: <span id="detectedRpmText">-- RPM</span>
+                </button>
+              </div>
+
+              <!-- Interval Selector -->
+              <div class="speed-control-group">
+                <label for="speedLogIntervalSelect" class="speed-control-label">Interval</label>
+                <select id="speedLogIntervalSelect" class="speed-log-select">
+                  <option value="5" selected>5s (~200k pts)</option>
+                  <option value="10">10s (~400k pts)</option>
+                  <option value="30">30s (~1.2M pts)</option>
+                  <option value="60">60s (~2.4M pts)</option>
+                  <option value="manual">Manual (Click Stop)</option>
+                </select>
+              </div>
+
+              <!-- Action Button -->
+              <button type="button" id="speedLogRecordBtn" class="speed-log-btn-record" title="Record high-resolution CSV between start and stop">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><circle cx="12" cy="12" r="5" fill="#EF4444"/><circle cx="12" cy="12" r="9" stroke="currentColor"/></svg>
+                <span id="speedLogRecordBtnText">Start Log</span>
+              </button>
+            </div>
+
+            <!-- Right: Live Session Metrics -->
+            <div class="speed-logger-metrics">
+              <div class="speed-metric-item">
+                <span class="speed-metric-label">TIME</span>
+                <span class="speed-metric-val" id="speedLogTimer">00:00.0</span>
+              </div>
+              <div class="speed-metric-item">
+                <span class="speed-metric-label">SAMPLES</span>
+                <span class="speed-metric-val" id="speedLogSampleCount">0 pts</span>
+              </div>
+              <div class="speed-metric-item">
+                <span class="speed-metric-label">PEAK</span>
+                <span class="speed-metric-val" id="speedLogPeakG">0.00 g</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Bottom progress indicator line -->
+          <div class="speed-logger-progress-bar">
+            <div class="speed-logger-progress-fill" id="speedLogProgressFill"></div>
+          </div>
+        </section>
+
+        <!-- ---- ROW 3: CHART PANELS ---- -->
+        <section class="charts-row">
+
+          <!-- Time Domain Chart Panel -->
+          <div class="chart-panel">
+            <div class="chart-panel-header">
+              <div class="chart-panel-title-group">
+                <span class="chart-panel-title">TIME DOMAIN</span>
+                <span class="chart-panel-subtitle">LIVE WAVEFORM</span>
+              </div>
+              <div class="chart-panel-badges">
+                <span class="pill pill--blue">40 kHz</span>
+                <span class="pill pill--slate">1s WINDOW</span>
+              </div>
+              <div class="chart-panel-meta">
+                <span class="chart-status-dot"></span>
+                <span class="chart-timestamp" id="timeDomainTs">LIVE</span>
+              </div>
+            </div>
+            <div class="chart-body">
+              <div id="uplotChart"></div>
+            </div>
+          </div>
+
+          <!-- FFT Spectrum Chart Panel -->
+          <div class="chart-panel">
+            <div class="chart-panel-header">
+              <div class="chart-panel-title-group">
+                <span class="chart-panel-title">FREQUENCY SPECTRUM</span>
+                <span class="chart-panel-subtitle">FFT ANALYSIS</span>
+              </div>
+              <div class="chart-panel-badges">
+                <span class="pill pill--purple">4096-pt</span>
+                <span class="pill pill--slate">0–20 kHz</span>
+              </div>
+              <div class="chart-panel-meta">
+                <span class="chart-status-dot"></span>
+                <span class="chart-timestamp" id="fftDomainTs">LIVE</span>
+              </div>
+            </div>
+            <div class="chart-body">
+              <div id="fftChart"></div>
+            </div>
+          </div>
+
+        </section>
+
+      </main>
+    </div><!-- /.main-shell -->
+
+    <!-- ===================== SETTINGS MODAL ===================== -->
+    <div id="settingsModal" class="modal-backdrop" aria-hidden="true">
+      <div class="modal-dialog">
+        <div class="modal-header">
+          <div class="modal-title-group">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="3"/><path d="M19.4,15 a1.65,1.65 0 0,0 .33,1.82 l.06,.06 a2,2 0 0,1 -2.83,2.83 l-.06-.06 a1.65,1.65 0 0,0 -2.82,1.17 V21 a2,2 0 0,1 -4,0 v-.09 a1.65,1.65 0 0,0 -1.08-1.52 1.65,1.65 0 0,0 -1.82.33 l-.06.06 a2,2 0 0,1 -2.83,-2.83 l.06-.06 A1.65,1.65 0 0,0 4.68,15 a1.65,1.65 0 0,0 -1.51,-1 H3 a2,2 0 0,1 0,-4 h.09 A1.65,1.65 0 0,0 4.6,9 a1.65,1.65 0 0,0 -.33,-1.82 l-.06-.06 a2,2 0 0,1 2.83,-2.83 l.06.06 A1.65,1.65 0 0,0 9,4.68 a1.65,1.65 0 0,0 1,-1.51 V3 a2,2 0 0,1 4,0 v.09 a1.65,1.65 0 0,0 1,1.51 a1.65,1.65 0 0,0 1.82,-.33 l.06,-.06 a2,2 0 0,1 2.83,2.83 l-.06.06 A1.65,1.65 0 0,0 19.4,9 a1.65,1.65 0 0,0 1.51,1 H21 a2,2 0 0,1 0,4 h-.09 a1.65,1.65 0 0,0 -1.51,1 z"/></svg>
+            <h2>SYSTEM SETTINGS</h2>
+          </div>
+          <button id="closeSettingsBtn" class="modal-close-btn" aria-label="Close Settings">&times;</button>
+        </div>
+
+        <div class="modal-body">
+          <!-- Setting Item 1: Auto-Zero DC Blocker -->
+          <div class="setting-item">
+            <div class="setting-info">
+              <div class="setting-title-row">
+                <span class="setting-name">Auto-Zero DC Blocker (High-Pass Filter)</span>
+                <span class="setting-badge" id="dcBlockerBadge">ACTIVE</span>
+              </div>
+              <p class="setting-desc">
+                Automatically bleeds transient impact steps, clamping shocks, and DC baseline drift back to <code>0.00 g</code> within ~0.2s. Leaves all dynamic vibration frequencies (&gt; 5 Hz) 100% unattenuated.
+              </p>
+            </div>
+            <div class="setting-control">
+              <label class="toggle-switch">
+                <input type="checkbox" id="dcBlockerToggle" checked>
+                <span class="slider"></span>
+              </label>
+            </div>
+          </div>
+
+          <!-- Setting Item 2: Median Despike + Low Pass -->
+          <div class="setting-item">
+            <div class="setting-info">
+              <div class="setting-title-row">
+                <span class="setting-name">Dual-Stage Filter (3-pt Median + 2 kHz Low-Pass)</span>
+                <span class="setting-badge" id="modalFilterBadge">ACTIVE</span>
+              </div>
+              <p class="setting-desc">
+                Eliminates single-sample SPI noise glitches and high-frequency ADC quantization jitter while preserving &gt;99.5% of vibration energy.
+              </p>
+            </div>
+            <div class="setting-control">
+              <label class="toggle-switch">
+                <input type="checkbox" id="modalFilterToggle" checked>
+                <span class="slider"></span>
+              </label>
+            </div>
+          </div>
+
+          <!-- Setting Item 3: Sensitivity Calibration Reset -->
+          <div class="setting-item">
+            <div class="setting-info">
+              <div class="setting-title-row">
+                <span class="setting-name">Sensor Calibration Sensitivity</span>
+              </div>
+              <p class="setting-desc">
+                Active sensitivity: <strong id="modalSensValue" style="color: var(--color-healthy); font-family: var(--font-mono);">13.79 mV/g</strong> (TE 830M1-0100 nominal: 12.50 mV/g ± 10%).
+              </p>
+            </div>
+            <div class="setting-control">
+              <button id="resetSensBtn" class="btn-subtle">Reset to 13.79 mV/g</button>
+            </div>
+          </div>
+
+          <!-- Acquisition Parameters Box -->
+          <div class="setting-meta-box">
+            <div class="meta-row">
+              <span class="meta-label">Sampling Rate:</span>
+              <span class="meta-val">40,000 Hz (Hardware-Locked, 25 µs)</span>
+            </div>
+            <div class="meta-row">
+              <span class="meta-label">FFT Resolution:</span>
+              <span class="meta-val">4096-pt Hann Window + Grandke Interpolation</span>
+            </div>
+            <div class="meta-row">
+              <span class="meta-label">Hardware VDD/2 Bias:</span>
+              <span class="meta-val">1.650 V Nominal (ADC 2048)</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ===================== PDF REPORT PROMPT MODAL ===================== -->
+    <div id="pdfPromptModal" class="modal-backdrop" aria-hidden="true">
+      <div class="modal-dialog pdf-prompt-dialog">
+        <div class="modal-header">
+          <div class="modal-title-group">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+            <h2>RECORDING COMPLETE — GENERATE PDF REPORT?</h2>
+          </div>
+          <button id="closePdfPromptBtn" class="modal-close-btn" aria-label="Close">&times;</button>
+        </div>
+
+        <div class="modal-body">
+          <div class="prompt-summary-box">
+            <div class="prompt-summary-row">
+              <span class="prompt-summary-label">Target Spindle Speed</span>
+              <span class="prompt-summary-val highlight" id="promptRpmVal">1200 RPM</span>
+            </div>
+            <div class="prompt-summary-row">
+              <span class="prompt-summary-label">Dominant Frequency (1X)</span>
+              <span class="prompt-summary-val" id="promptFreqVal">20.0 Hz</span>
+            </div>
+            <div class="prompt-summary-row">
+              <span class="prompt-summary-label">Acquired Duration</span>
+              <span class="prompt-summary-val" id="promptDurationVal">5.000 s</span>
+            </div>
+            <div class="prompt-summary-row">
+              <span class="prompt-summary-label">Data Points (40 kHz fs)</span>
+              <span class="prompt-summary-val" id="promptSamplesVal">200,000 samples</span>
+            </div>
+            <div class="prompt-summary-row">
+              <span class="prompt-summary-label">Nyquist Frequency Limit</span>
+              <span class="prompt-summary-val" style="color: #38bdf8;">20,000 Hz (Full Bandwidth)</span>
+            </div>
+          </div>
+
+          <p class="prompt-question">
+            Would you like to prepare an <strong>Engineering PDF Report</strong> for this rotational speed run?
+          </p>
+
+          <div class="prompt-feature-list">
+            <div class="prompt-feature-item">
+              <span class="prompt-check">✓</span>
+              <span><strong>Acceleration Time Series:</strong> Full envelope plus 50ms synchronized cycle zoom.</span>
+            </div>
+            <div class="prompt-feature-item">
+              <span class="prompt-check">✓</span>
+              <span><strong>Nyquist Spectrum (0 – 20 kHz):</strong> Logarithmic frequency & dB amplitude with 1X fundamental marker.</span>
+            </div>
+            <div class="prompt-feature-item">
+              <span class="prompt-check">✓</span>
+              <span><strong>ISO 10816 Severity Audit:</strong> Dynamic balance and vibration severity ratings.</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="modal-footer prompt-modal-footer">
+          <button type="button" id="promptCsvOnlyBtn" class="btn-subtle" title="Export engineered CSV data alone without PDF">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+            No, CSV Output Alone
+          </button>
+          <button type="button" id="promptPdfAndCsvBtn" class="btn-primary-action" title="Prepare and download both Engineering PDF Report & Raw CSV">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+            Yes, Prepare PDF & CSV Both
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Toast Notification Container -->
+    <div id="toastContainer" class="toast-container" aria-live="polite"></div>
+
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>

@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 40" width="40" height="40">
+  <rect width="40" height="40" rx="8" fill="#0B0F19"/>
+  <!-- Waveform path representing acceleration signal with spike -->
+  <path d="M2,20 L7,20 L9,20 L11,14 L13,26 L15,20 L17,20 L19,10 L20,6 L21,10 L23,30 L25,20 L27,20 L29,16 L31,24 L33,20 L38,20" 
+        stroke="#10B981" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- S lettermark bottom right -->
+  <text x="27" y="36" font-family="Inter, sans-serif" font-weight="700" font-size="9" fill="#3B82F6" letter-spacing="-0.5">S</text>
+</svg>

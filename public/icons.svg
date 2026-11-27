@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" style="display:none">
+  <defs>
+
+    <!-- #icon-waveform: 3 vertical bars of different heights (sample rate) -->
+    <symbol id="icon-waveform" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+      <rect x="3" y="10" width="3" height="8" rx="1"/>
+      <rect x="9" y="5" width="3" height="13" rx="1"/>
+      <rect x="15" y="8" width="3" height="10" rx="1"/>
+      <rect x="21" y="6" width="3" height="12" rx="1" transform="translate(-3,0)"/>
+    </symbol>
+
+    <!-- #icon-frequency: smooth sine wave -->
+    <symbol id="icon-frequency" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M2,12 C4,12 4,6 6,6 C8,6 8,18 10,18 C12,18 12,6 14,6 C16,6 16,18 18,18 C20,18 20,12 22,12"/>
+    </symbol>
+
+    <!-- #icon-amplitude: upward arrow with ripple lines -->
+    <symbol id="icon-amplitude" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <line x1="12" y1="20" x2="12" y2="4"/>
+      <polyline points="6,10 12,4 18,10"/>
+      <path d="M6,16 C8,14 10,15 12,14 C14,13 16,14 18,16" opacity="0.5"/>
+      <path d="M5,19 C7.5,17.5 10,18.5 12,17.5 C14,16.5 16.5,17.5 19,19" opacity="0.3"/>
+    </symbol>
+
+    <!-- #icon-minmax: up arrow and down arrow side by side -->
+    <symbol id="icon-minmax" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <line x1="8" y1="18" x2="8" y2="6"/>
+      <polyline points="4,10 8,6 12,10"/>
+      <line x1="16" y1="6" x2="16" y2="18"/>
+      <polyline points="12,14 16,18 20,14"/>
+    </symbol>
+
+    <!-- #icon-voltage: lightning bolt -->
+    <symbol id="icon-voltage" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M13,2 L4.5,13.5 L11,13.5 L11,22 L19.5,10.5 L13,10.5 Z"/>
+    </symbol>
+
+    <!-- #icon-dashboard: 2x2 grid of squares -->
+    <symbol id="icon-dashboard" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <rect x="3" y="3" width="8" height="8" rx="1"/>
+      <rect x="13" y="3" width="8" height="8" rx="1"/>
+      <rect x="3" y="13" width="8" height="8" rx="1"/>
+      <rect x="13" y="13" width="8" height="8" rx="1"/>
+    </symbol>
+
+    <!-- #icon-trend: line chart going up -->
+    <symbol id="icon-trend" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <polyline points="3,17 9,11 13,15 21,7"/>
+      <polyline points="17,7 21,7 21,11"/>
+    </symbol>
+
+    <!-- #icon-alarms: bell -->
+    <symbol id="icon-alarms" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M18,8 A6,6 0 0,0 6,8 C6,15 3,17 3,17 L21,17 C21,17 18,15 18,8"/>
+      <line x1="13.73" y1="21" x2="10.27" y2="21"/>
+    </symbol>
+
+    <!-- #icon-settings: gear -->
+    <symbol id="icon-settings" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <circle cx="12" cy="12" r="3"/>
+      <path d="M19.4,15 a1.65,1.65 0 0,0 .33,1.82 l.06,.06 a2,2 0 0,1 0,2.83 2,2 0 0,1 -2.83,0 l-.06-.06 a1.65,1.65 0 0,0 -1.82-.33 1.65,1.65 0 0,0 -1,1.51 V21 a2,2 0 0,1 -2,2 2,2 0 0,1 -2,-2 v-.09 A1.65,1.65 0 0,0 9,19.4 a1.65,1.65 0 0,0 -1.82.33 l-.06.06 a2,2 0 0,1 -2.83,0 2,2 0 0,1 0,-2.83 l.06-.06 A1.65,1.65 0 0,0 4.68,15 a1.65,1.65 0 0,0 -1.51,-1 H3 a2,2 0 0,1 -2,-2 2,2 0 0,1 2,-2 h.09 A1.65,1.65 0 0,0 4.6,9 a1.65,1.65 0 0,0 -.33,-1.82 l-.06-.06 a2,2 0 0,1 0,-2.83 2,2 0 0,1 2.83,0 l.06.06 A1.65,1.65 0 0,0 9,4.68 a1.65,1.65 0 0,0 1,-1.51 V3 a2,2 0 0,1 2,-2 2,2 0 0,1 2,2 v.09 a1.65,1.65 0 0,0 1,1.51 a1.65,1.65 0 0,0 1.82,-.33 l.06,-.06 a2,2 0 0,1 2.83,0 2,2 0 0,1 0,2.83 l-.06.06 A1.65,1.65 0 0,0 19.4,9 a1.65,1.65 0 0,0 1.51,1 H21 a2,2 0 0,1 2,2 2,2 0 0,1 -2,2 h-.09 a1.65,1.65 0 0,0 -1.51,1 z"/>
+    </symbol>
+
+  </defs>
+</svg>
